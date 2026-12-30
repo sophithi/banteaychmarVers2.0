@@ -1,0 +1,152 @@
+/* A narrow gilded bevel around the original page, with no overlay on the document. */
+.certificates {
+    --frame-width: 10px;
+    --page-height: 410px;
+    color: var(--navy);
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 30%, #fffcf6, #faf2e2);
+}
+.certificates::before, .certificates::after {
+    content: "";
+    width: clamp(62px, 9vw, 136px);
+    aspect-ratio: 1;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    background: url("../images/cert-corner.svg") center/contain no-repeat;
+}
+.certificates::before {left: 0; top: 0}
+.certificates::after {right: 0; bottom: 0; transform: rotate(180deg)}
+main:has(> .cert-page) {display: flex}
+.cert-page {width: 100%}
+.cert-page .cert-content {padding-block: clamp(28px, 3vw, 44px)}
+.cert-content {text-align: center}
+.cert-intro {margin-bottom: 26px}
+.cert-intro :is(h1,h2)::after {
+    content: "";
+    display: block;
+    margin: 14px auto;
+    width: 64px;
+    height: 4px;
+    background: #cb8d2d;
+}
+.cert-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 44px 3%;
+}
+.cert-item {
+    min-width: 0;
+    width: min(100%, 460px);
+}
+.cert-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.cert-link:hover {text-decoration: none}
+/* Keep controls in place when consecutive PDF pages have different orientations. */
+.cert-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: calc(var(--page-height) + 2 * var(--frame-width));
+    margin-bottom: 12px;
+}
+.cert-frame {
+    display: block;
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--frame-width);
+    background: conic-gradient(from 45deg, #986025, #edc276 24.9%, #c88632 25%, #85501a 49.9%, #f4d085 50%, #ab6b20 74.9%, #f8ce79 75%, #ffe2a3);
+    box-shadow: inset 0 0 0 1px #85511e, inset 0 0 0 3px #ffd174, inset 0 0 0 4px #91612b,
+                0 2px 3px #37200638, 0 9px 14px -3px #56321147;
+    transition: transform .2s;
+}
+.cert-frame::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--frame-width) - 3px);
+    border: 1px solid #82531f;
+    box-shadow: inset 0 0 0 1px #fce3a9, inset 0 0 0 2px #99601d;
+    pointer-events: none;
+}
+.cert-frame :is(img,canvas) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: var(--page-height);
+    background: white;
+}
+.cert-link:hover .cert-frame {transform: translateY(-3px)}
+.cert-link strong {font-size: 20px; line-height: 1.6}
+.cert-open {font-size: 16px; color: var(--brick)}
+.cert-link:hover .cert-open {text-decoration: underline; text-underline-offset: 4px}
+.cert-item p {font-size: 16px; margin: 6px 0 0}
+.cert-pager:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin: 14px auto 8px;
+    font-variant-numeric: tabular-nums;
+}
+.cert-pager > span {min-width: 5.5em}
+.cert-pager button {
+    width: 44px;
+    height: 44px;
+    background: var(--paper);
+    border: 1px solid #bc8738;
+    border-radius: 50%;
+    font: 22px/1 Arial, sans-serif;
+}
+.cert-pager button:enabled:hover {background: var(--navy); color: white}
+.cert-pager button:disabled {opacity: .4; cursor: default}
+.cert-item .cert-error {color: var(--brick)}
+.cert-fallback {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    width: calc(var(--page-height) * 1.4);
+    max-width: 100%;
+    max-height: var(--page-height);
+    aspect-ratio: 1.4;
+    background: var(--paper);
+    color: var(--brick);
+}
+.cert-strip {
+    --frame-width: 8px;
+    --page-height: 205px;
+}
+.cert-strip .cert-content {padding-block: 36px}
+.cert-strip .cert-intro {margin-bottom: 24px}
+.cert-strip .cert-link strong {font-size: 16px}
+.cert-strip .cert-preview {margin-bottom: 6px}
+@media (max-width: 649px) {
+    .cert-page {--page-height: min(84vw, 380px)}
+    .cert-preview:has(img),.cert-strip .cert-preview {height: auto}
+    .cert-list {row-gap: 32px}
+}
+@media (min-width: 650px) {
+    .cert-page {--page-height: clamp(240px, min(28.5vw, 100dvh - 444px), 360px)}
+    .cert-item {width: 47%}
+    .cert-item:only-child {width: min(100%, 600px)}
+    .cert-list:has(> :nth-child(2):last-child) .cert-item {
+        width: min(47%, calc(var(--page-height) * 1.4 + 2 * var(--frame-width)));
+    }
+}
+@media (min-width: 960px) {
+    .cert-list:has(> :nth-child(3)) .cert-item {width: 31.3%}
+    .cert-strip .cert-content {display: flex; justify-content: center; align-items: center; gap: 6%}
+    .cert-strip .cert-intro {margin: 0; text-align: left; flex: none}
+    .cert-strip .cert-intro h2::after {margin-inline: 0}
+    .cert-strip .cert-list {width: 74%}
+    .cert-strip .cert-list:has(:only-child.cert-item) {width: auto; min-width: 260px}
+}

@@ -1,0 +1,3 @@
+# Guard against exposing the project tree under XAMPP's parent document root.
+RewriteEngine On
+RewriteRule !^public(/|$) - [F,L]

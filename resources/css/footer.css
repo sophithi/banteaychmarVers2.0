@@ -1,0 +1,169 @@
+.site-footer {
+    --footer-gold: #ffd087;
+    --footer-line: #fff3d54a;
+    background:
+        linear-gradient(#081946dd, #101e50b8 38%, #1c113aa0 73%, #06153de3),
+        #0b2056 url("../images/footerkhmer_artwork.jpg") center 34% / cover no-repeat;
+    color: var(--paper);
+    font-size: 16px;
+    line-height: 1.7;
+}
+.site-footer .textile {height: 20px}
+.site-footer h2, .footer-nav a, .footer-contact p {text-shadow: 0 1px 4px #0b102ba6}
+main > .story:last-child .textile {display: none}
+.site-footer :focus-visible {outline-color: var(--footer-gold)}
+.site-footer svg {width: 19px; flex: none}
+.site-footer svg:not([fill]) {
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+.footer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(90%, 1200px);
+    padding-top: clamp(24px, 3vw, 48px);
+    margin-inline: auto;
+}
+.footer-main {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    padding-block: 18px;
+}
+.footer-brand {
+    justify-self: center;
+    align-self: start;
+    text-align: center;
+    font: 400 clamp(20px, 2.1vw, 26px)/1.65 Moul, "Khmer OS Muol Light", serif;
+    text-shadow: 0 2px 6px #06102d88;
+}
+.footer-brand:hover {text-decoration: none}
+.footer-brand small {
+    color: var(--footer-gold);
+    font: 800 .6em/1.7 Arial, sans-serif;
+    letter-spacing: .21em;
+    text-transform: uppercase;
+}
+.footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.site-footer h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--footer-gold);
+    font: 700 17px/1.7 "Kantumruy Pro Variable", sans-serif;
+    margin-bottom: 4px;
+}
+.site-footer h2::before {
+    content: "";
+    flex: none;
+    width: 1.25em;
+    aspect-ratio: 1;
+    background: url("../images/phka-chan-marker.svg") center / contain no-repeat;
+}
+.footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    font-weight: 500;
+}
+.footer-nav a:is(:hover, [aria-current]), .footer-contact p a {color: var(--footer-gold)}
+.footer-contact {
+    border-top: 1px solid var(--footer-line);
+    padding-top: 14px;
+}
+.footer-contact p {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--paper);
+    margin: 0;
+}
+.footer-contact p + p {margin-top: 8px}
+.footer-contact p svg {align-self: flex-start; margin-top: 4px; color: var(--footer-gold)}
+.footer-contact p bdi {font-variant-numeric: tabular-nums; margin-left: 4px}
+.footer-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+.footer-channels a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: background .2s, color .2s;
+}
+.footer-phone {border: 1px solid #ffffff9c; background: #0b205666}
+.footer-chat {background: #cc391b}
+.footer-channels a:hover {
+    background: var(--paper);
+    color: var(--navy);
+    text-decoration: none;
+}
+.footer-base {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--footer-line);
+    padding-block: 6px;
+}
+.footer-base small {color: #e0e7f8; font: 600 12px/1.6 Arial, sans-serif; letter-spacing: .06em}
+.footer-base a {display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px}
+.footer-base a svg {width: 32px; padding: 6px; background: #ffffff17; border-radius: 50%}
+.footer-base a:hover svg {background: var(--brick)}
+@media (max-width: 679px) {
+    .footer-brand {font-size: clamp(20px, 5vw, 28px)}
+    .footer-nav {border-top: 1px solid var(--footer-line); padding-top: 14px}
+    .footer-contact p {justify-content: center}
+    .footer-channels a {flex: auto}
+    .site-footer {font-size: 15px}
+}
+@media (max-width: 374px) {
+    .site-footer h2 {font-size: 15px}
+    .footer-channels a {padding-inline: 9px; font-size: 14px; gap: 4px}
+    .footer-base small {font-size: 10px}
+}
+@media (max-width: 1119px) {
+    .footer-contact h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+}
+@media (min-width: 680px) {
+    .footer-layout {grid-template-columns: 32% minmax(0, 1fr); column-gap: 4%}
+    .footer-brand {justify-self: start; text-align: left}
+    .footer-main {padding: 0 0 28px}
+}
+@media (min-width: 680px) and (max-width: 1119px) {
+    .footer-channels a {padding-inline: 10px}
+}
+@media (min-width: 1120px) {
+    .footer-layout {grid-template-columns: 26% minmax(0, 1fr)}
+    .footer-main {padding-bottom: 36px}
+    .footer-main:has(.footer-contact) {
+        grid-template-columns: 1fr minmax(304px, .9fr);
+        gap: min(2.6vw, 48px);
+    }
+    .footer-contact {border: none; padding-top: 0}
+    .footer-contact p {padding-block: 5px}
+    .site-footer h2 {margin-bottom: 8px}
+    .footer-nav a {min-height: 36px}
+}

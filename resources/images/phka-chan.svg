@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="48" viewBox="0 0 128 48">
+  <defs>
+    <!-- One petal and two folded leaves, repeated around the flower centre. -->
+    <g id="petal">
+      <path d="M0-3C-8-8-4-10 0-16C4-10 8-8 0-3Z" fill="#ffdf99"/>
+      <path d="M0-5Q-3-8 0-12Q3-8 0-5" fill="#ef572c"/>
+      <path d="M4-4Q6-10 11-10Q10-5 4-4" fill="#f26830"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(90)"/>
+      <use xlink:href="#petal" transform="rotate(180)"/>
+      <use xlink:href="#petal" transform="rotate(270)"/>
+      <path d="M0-4 4 0 0 4-4 0Z" fill="#fff3ce"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q-2-7-11-9Q-5-7-5-2Q-13-2-17-13Q-2-14 0 0" fill="#ffda8c"/>
+      <path d="M0 0Q2-7 11-9Q5-7 5-2Q13-2 17-13Q2-14 0 0" fill="#ffda8c"/>
+      <path d="M0-6Q-7-11 0-16Q7-11 0-6" fill="#ff6837"/>
+    </g>
+    <g id="stem">
+      <use xlink:href="#leaf" y="-2"/>
+      <use xlink:href="#leaf" transform="rotate(180) translate(0 -2)"/>
+      <path d="M-15 0H15" stroke="#f57842" stroke-width="2"/>
+      <path d="M0-4 5 0 0 4-5 0Z" fill="#fff3ce"/>
+    </g>
+  </defs>
+  <path fill="#102665" d="M0 0h128v48H0z"/>
+  <path d="M0 1h128M0 47h128" stroke="#ee512a" stroke-width="2"/>
+  <path d="M0 4h128M0 44h128" stroke="#ffdf99" stroke-width="2" stroke-dasharray="4 4" stroke-dashoffset="2"/>
+  <g transform="translate(0 24)">
+    <path d="M-5 0 4 0 32-18 60 0H68L96-18 124 0H132M-5 0 4 0 32 18 60 0H68L96 18 124 0H132" fill="none" stroke="#f16636" stroke-width="2"/>
+    <use xlink:href="#flower" x="32"/>
+    <use xlink:href="#flower" x="96"/>
+    <use xlink:href="#stem" x="0"/>
+    <use xlink:href="#stem" x="64"/>
+    <use xlink:href="#stem" x="128"/>
+  </g>
+</svg>

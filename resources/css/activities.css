@@ -1,0 +1,523 @@
+.activity-thumbnail {
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--navy);
+}
+.activity-thumbnail img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--cream)}
+.activity-thumbnail svg {position: relative; width: 34px; background: var(--paper); color: var(--navy); border-radius: 50%; padding: 7px}
+.activities {padding-block: clamp(30px, 3vw, 48px)}
+.activity-heading {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+.activity-heading .kicker {justify-content: center; letter-spacing: .14em; font-size: 14px}
+.activity-heading h1 {font-size: clamp(26px, 4vw, 44px); margin: 0}
+.activity-tools {display: grid; gap: 12px; min-width: 0}
+.activity-tools:has(input[hidden] + [hidden]) {display: none}
+.activity-tools input {margin: 0; font-size: 16px}
+.activity-filters:not([hidden]) {display: flex; justify-content: center; flex-wrap: wrap; gap: 4px}
+.activity-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 17px;
+    font-size: 16px;
+    border-radius: 30px;
+}
+.activity-filters button:hover {background: var(--cream)}
+.activity-filters span {font: 700 13px/1.5 Arial,sans-serif; color: var(--brick)}
+.activity-filters [aria-pressed="true"] {color: white; background: var(--navy)}
+.activity-filters [aria-pressed="true"] span {color: #ffcf94}
+.activities .story-links {justify-content: center}
+.activities .editorial-link {font-size: 17px; color: var(--navy); text-decoration: none}
+.activities .editorial-link:hover {text-decoration: underline}
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: clamp(16px, 2vw, 26px);
+    margin-bottom: 32px;
+}
+.activity-card {
+    min-width: 0;
+    border-radius: 18px;
+    border: 1px solid #e7dfcf;
+    background: white;
+    overflow: hidden;
+    position: relative;
+    scroll-margin-top: 100px;
+}
+.activity-card:has(.activity-preview) {cursor: pointer}
+.activity-card:has(.activity-preview):is(:hover, :focus-within) {border-color: #d9b292; box-shadow: 0 8px 24px #49250612}
+.activity-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 42px;
+    aspect-ratio: 1;
+    background: url("../images/cert-corner.svg") center / contain no-repeat;
+    transform: rotate(180deg);
+    pointer-events: none;
+}
+.activity-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--cream);
+    color: white;
+    cursor: zoom-in;
+}
+.activity-preview:focus-visible {outline-offset: -4px}
+.activity-preview :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: contain;
+}
+.activity-preview .activity-backdrop {
+    object-fit: cover;
+    transform: scale(1.15);
+    filter: blur(18px);
+    opacity: .64;
+}
+.activity-preview video {object-fit: cover; object-position: center 40%; opacity: 0; pointer-events: none}
+.activity-preview video.ready {opacity: 1}
+.activity-duration {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    font: bold 13px/1.5 Arial,sans-serif;
+    padding: 2px 8px;
+    background: #07132ad9;
+    border-radius: 6px;
+}
+.activity-icon {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    box-shadow: 0 2px 12px #09153230;
+}
+.activity-icon svg {width: 21px}
+.activity-preview:is(:hover, :focus-visible) .activity-icon {background: var(--brick)}
+[data-media="video"] .activity-preview {cursor: pointer}
+[data-media="video"] .activity-preview:not(:has(img)) {
+    background: linear-gradient(120deg,#183470ef,#071842ee),url("../images/hol-diamond.svg") center / 100px 60px;
+}
+[data-media="video"] .activity-icon {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    background: #d13713ed;
+    border: 2px solid #ffffffdf;
+    color: white;
+    width: 58px;
+    height: 58px;
+}
+[data-media="video"]:is(:hover, :focus-within) .activity-icon {background: var(--brick)}
+.activity-card[data-media] .activity-icon {transition: scale .2s ease}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .activity-card[data-media]:hover .activity-icon {scale: 1.08}
+}
+.activity-preview [lang="en"] {margin-top: 100px; letter-spacing: .05em}
+.activity-caption {padding: 20px 36px 24px 22px}
+.activity-caption > span {
+    display: block;
+    font-size: 15px;
+    color: var(--brick);
+    font-weight: 700;
+}
+.activity-card:has(.activity-preview) .activity-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    font-size: 14px;
+    background: #0b2152e6;
+    color: white;
+    border-radius: 20px;
+    pointer-events: none;
+}
+.activity-title {font-size: clamp(19px, 1.8vw, 24px); margin: 0}
+.activity-caption p {margin: 8px 0 0}
+@media (min-width: 760px) {
+    .production-highlights > .activity-grid .activity-card:only-child,
+    .production-highlights > .intro-videos {
+        display: grid;
+        grid-template-columns: var(--activity-media-width, 55%) minmax(0, 1fr);
+        align-items: center;
+        background: var(--cream);
+    }
+}
+@media (max-width: 420px) {
+    .activity-tools {width: 100%}
+    .activity-filters button {font-size: 14px; padding-inline: 9px; gap: 5px}
+    .activity-filters:not([hidden]) {gap: 5px}
+    .activity-heading p {font-size: 16px}
+}
+
+/* Homepage gallery */
+.production-highlights {--activity-media-width: 52%; padding-block: clamp(28px, 3.6vw, 54px)}
+.featured + .production-highlights {border-top: 1px solid var(--line)}
+.production-highlights .section-heading {gap: 8px; margin-bottom: 20px}
+.production-highlights .section-heading a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    padding: 5px 16px;
+    border: 1px solid #e7c5b5;
+    border-radius: 24px;
+}
+.production-highlights .section-heading a:hover {background: #ffeddf; text-decoration: none}
+.production-highlights .section-heading span {font: 20px/1 Arial, sans-serif}
+.production-highlights .activity-grid {margin-bottom: 0}
+.production-highlights .activity-card {box-shadow: 0 5px 16px #4c361309}
+.production-highlights .activity-caption {padding: clamp(14px, 1.6vw, 22px) 32px clamp(16px, 1.8vw, 24px) clamp(16px, 2vw, 26px)}
+.production-highlights .activity-title {
+    font-family: Moul, "Khmer OS Muol Light", serif;
+    font-weight: 400;
+    font-size: clamp(18px, 1.65vw, 23px);
+    text-wrap: pretty;
+}
+.production-highlights .activity-caption p {font-size: clamp(15px, 1.3vw, 17px); margin-top: 5px}
+.production-highlights :is(.activity-preview, .intro-player) {aspect-ratio: 16 / 10}
+.production-highlights > p {margin: 0}
+.production-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 26px);
+}
+.production-photos {position: relative; min-width: 0; container-type: inline-size}
+.production-photos .activity-grid {
+    height: 100%;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 18px;
+}
+.production-photos .activity-card {scroll-snap-align: start; box-shadow: none}
+.photo-navigation:not([hidden]) {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 40px;
+    background: var(--cream);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.photo-navigation button {width: 44px; height: 44px; font: 26px/1 Arial; border-radius: 50%}
+.photo-navigation button:hover {color: white; background: var(--navy)}
+@media (prefers-reduced-motion: no-preference) {
+    .production-photos .activity-grid {scroll-behavior: smooth}
+}
+@media (min-width: 700px) {
+    .production-pair {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (min-width: 760px) {
+    .production-highlights > .activity-grid:has(> :nth-child(3)) {grid-template-columns: repeat(3,minmax(0,1fr))}
+}
+/* Fit portrait and landscape previews into rows of equal height. */
+.activities .activity-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: center;
+    gap: clamp(10px, 1.3vw, 18px);
+}
+.activities .activity-card {
+    --ratio: 1;
+    flex: var(--ratio) 1 min(100%, calc(290px * var(--ratio)));
+    max-width: min(100%, calc(470px * var(--ratio)));
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.activities .activity-card:has(.activity-preview) {border-radius: 16px}
+.activities .activity-card:has(.activity-preview):is(:hover, :focus-within) {box-shadow: none}
+.activities .activity-card::after, .activities .activity-label {display: none}
+.activities .activity-preview {aspect-ratio: var(--ratio)}
+.activities .activity-preview:focus-visible {outline: 4px solid white}
+.activities .activity-caption {padding: 20px}
+.activities .activity-preview ~ .activity-caption {
+    position: absolute;
+    inset: auto 0 0;
+    color: white;
+    padding: 64px 20px 18px;
+    background: linear-gradient(transparent, #071533b8 60%, #071533ee);
+    pointer-events: none;
+}
+.activities .activity-title {font: 750 clamp(18px, 1.6vw, 23px)/1.6 "Kantumruy Pro Variable", sans-serif}
+.activities .activity-caption p {margin-top: 3px; font-size: 16px}
+.activities .activity-preview ~ .activity-caption :is(p, h2) {
+    color: white;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.activities .activity-duration {top: 14px; bottom: auto}
+.activities [data-media="video"] .activity-icon {
+    background: #0b163759;
+    backdrop-filter: blur(6px);
+    border: 2px solid white;
+}
+.activities [data-media="photo"] .activity-icon {
+    top: 14px;
+    bottom: auto;
+    background: #0b163780;
+    width: 36px;
+    height: 36px;
+}
+@media (hover: hover) {
+    .activities [data-media="photo"] .activity-icon {opacity: 0}
+    .activities .activity-preview:is(:hover, :focus-visible) .activity-icon {opacity: 1; background: var(--brick)}
+}
+@media (max-width: 759px) {
+    .activities .activity-card {flex-basis: min(100%, calc(190px * var(--ratio)))}
+    .activities .activity-preview ~ .activity-caption {padding: 40px 12px 12px}
+    .activities .activity-title {font-size: 16px}
+    .activities .activity-caption p {font-size: 14px}
+    .activities .story-links {gap: 14px}
+    .activities .story-links a {font-size: 15px}
+    .activities .story-links .button {padding-inline: 16px}
+}
+/* Keep the next photo or video in view on phones. */
+@media (max-width: 759px) {
+    .production-highlights > .activity-grid:has(article:not([hidden]) ~ article:not([hidden])) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+        --preview-ratio: 4 / 5;
+    }
+    .production-highlights > .activity-grid .activity-preview {aspect-ratio: var(--preview-ratio, 1)}
+    .production-highlights > .activity-grid .activity-card {border-radius: 14px}
+    .production-highlights > .activity-grid .activity-caption {padding: 12px 12px 20px}
+    .production-highlights > .activity-grid .activity-title {font: 750 clamp(16px, 3vw, 19px)/1.7 "Kantumruy Pro Variable", sans-serif}
+    .production-highlights > .activity-grid .activity-caption p {font-size: 14px; margin-top: 3px}
+    .production-highlights > .activity-grid .activity-card::after {width: 26px}
+    .activity-card:has(.activity-preview) .activity-label {top: 8px; left: 8px; font-size: 12px; padding: 3px 9px}
+    .activity-icon {right: 8px; bottom: 8px; width: 34px; height: 34px}
+    [data-media="video"] .activity-icon {width: 46px; height: 46px}
+    .activity-duration {right: 8px; bottom: 8px}
+    .activity-heading {margin-bottom: 16px; gap: 12px}
+    .activity-heading p {margin-top: 10px}
+    .photo-navigation button {width: 40px; height: 40px}
+    .activity-grid .activity-card[data-media="text"] {grid-column: 1 / -1}
+    /* Span the last tile when a filter leaves an odd number of visible cards. */
+    .production-highlights > .activity-grid .activity-card:nth-child(2n+3 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+        grid-column: 1 / -1;
+        --preview-ratio: 16 / 9;
+    }
+}
+@media (max-width: 480px) {
+    .production-highlights .section-heading {margin-bottom: 12px}
+    .production-highlights .section-heading h2 {font-size: clamp(18px, 5.2vw, 22px)}
+    .production-highlights .section-heading a {font-size: 13px; padding: 0; border: none; gap: 4px}
+    .production-highlights .section-heading span {font-size: 16px}
+}
+@media (max-width: 359px) {
+    .production-highlights .section-heading {gap: 4px}
+    .production-highlights .section-heading h2 {font-size: 17px}
+    .production-highlights .section-heading a {font-size: 12px}
+}
+
+/* Keep portrait recordings intact inside the same frame as the photos. */
+.intro-player {
+    position: relative;
+    background: radial-gradient(ellipse at top, #254784, #071943);
+}
+.intro-player::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/hol-diamond.svg") center / 80px 48px;
+    opacity: .07;
+    pointer-events: none;
+}
+.intro-player :is(video, iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: contain;
+    background: transparent;
+}
+.intro-navigation:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.intro-navigation button {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font: 26px/1 Arial, sans-serif;
+}
+.intro-navigation button:is(:hover, :focus-visible) {background: var(--brick)}
+[data-video-picker] {
+    margin: 0;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+/* Fit the viewer to the selected photo or video, including portrait recordings. */
+body:has(.activity-viewer[open]) {overflow: hidden}
+.activity-viewer {
+    --room: calc(94dvh - 126px);
+    --aspect: 1.77778;
+    position: fixed;
+    margin: auto;
+    width: min(94vw, 1160px, max(390px, var(--room) * var(--aspect)));
+    max-width: none;
+    max-height: 100dvh;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 80px #0007;
+    background: #081638;
+    color: white;
+}
+.activity-viewer:has(.viewer-navigation[hidden]) {--room: calc(94dvh - 56px)}
+.activity-viewer::backdrop {background: #020817e0; backdrop-filter: blur(6px)}
+.viewer-frame {background: #081638}
+.viewer-bar,.viewer-navigation:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    gap: 8px;
+}
+.viewer-bar button,.viewer-navigation > button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    background: #ffffff19;
+    border-radius: 50%;
+}
+.viewer-bar svg,.viewer-navigation > button svg {
+    width: 22px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.viewer-bar button:hover,.viewer-navigation > button:hover {background: var(--brick)}
+.viewer-bar h2 {
+    flex: 1;
+    margin: 0 0 0 5px;
+    font: 700 17px/1.8 "Kantumruy Pro Variable", sans-serif;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.viewer-bar [data-position] {font: 700 14px/1.5 Arial, sans-serif; white-space: nowrap; color: #ffdb9e; margin-right: 4px}
+.viewer-media {
+    display: grid;
+    place-items: center;
+    background: #020817;
+    aspect-ratio: var(--aspect);
+    width: 100%;
+    max-height: var(--room);
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+    touch-action: pan-y pinch-zoom;
+}
+.viewer-media > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0;
+    aspect-ratio: auto;
+    background: transparent;
+    border-radius: 0;
+}
+.viewer-navigation:not([hidden]) {padding-block: 9px}
+.viewer-thumbs {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px;
+}
+.viewer-thumbs button {
+    position: relative;
+    flex: none;
+    width: 58px;
+    height: 48px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: #243965;
+    opacity: .72;
+}
+.viewer-thumbs button:is(:hover,:focus-visible,[aria-current]) {opacity: 1}
+.viewer-thumbs button[aria-current] {border-color: #ff9666}
+.viewer-thumbs button:focus-visible {outline: 2px solid white; outline-offset: 0}
+.viewer-thumbs :is(img,canvas) {width: 100%; height: 100%; object-fit: cover}
+.viewer-thumbs .activity-icon {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    background: #091532be;
+    width: 26px;
+    height: 26px;
+}
+.viewer-thumbs .activity-icon svg {width: 16px}
+.viewer-frame:fullscreen {
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+.viewer-frame:fullscreen .viewer-media {height: 100%; max-height: none; aspect-ratio: auto}
+@media (max-width: 600px) {
+    .activity-viewer {width: 100%; border-radius: 0; --room: calc(100dvh - 126px)}
+    .activity-viewer:has(.viewer-navigation[hidden]) {--room: calc(100dvh - 56px)}
+    .viewer-bar,.viewer-navigation:not([hidden]) {gap: 6px; padding-inline: 8px}
+    .viewer-bar h2 {font-size: 15px}
+    .viewer-thumbs button {width: 50px}
+}
+@media (max-height: 500px) and (orientation: landscape) {
+    .activity-viewer {--room: 100dvh; width: 100%; border-radius: 0}
+    .activity-viewer:has(.viewer-navigation[hidden]) {--room: 100dvh}
+    .viewer-frame,.viewer-frame:fullscreen {display: grid; grid-template: 1fr / 56px 1fr 56px; height: 100dvh}
+    .viewer-bar,.viewer-navigation:not([hidden]) {flex-direction: column-reverse; justify-content: center; padding: 4px}
+    .viewer-bar h2,.viewer-thumbs {display: none}
+    .viewer-media {height: 100%; aspect-ratio: auto}
+    .viewer-navigation:not([hidden]) {flex-direction: column}
+}

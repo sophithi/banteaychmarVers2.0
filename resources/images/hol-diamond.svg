@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="48" viewBox="0 0 80 48">
+  <defs>
+    <!-- Stepped lozenge with four small woven petals. -->
+    <g id="lozenge">
+      <path d="M-22 0h5v-4h5v-4h4v-4h5v-4h6v4h5v4h4v4h5v4h5M-22 0h5v4h5v4h4v4h5v4h6v-4h5v-4h4v-4h5v-4h5" stroke="#fff3d4" stroke-width="3" fill="none"/>
+      <path d="M-2-8h4v5h-4zM-2 3h4v5h-4zM-9-2h6v4h-6zM3-2h6v4H3z" fill="#fff8df"/>
+      <path d="M0-3 3 0 0 3-3 0Z" fill="#ffc25c"/>
+    </g>
+    <g id="bud">
+      <path d="M-10 0h5v4h3v-7h4v7h3V0h5v4H7v3H3v4h-6V7h-4V4h-3Z" fill="#fff3d4"/>
+      <path d="M-2 13h4v4h-4z" fill="#ffcf75"/>
+    </g>
+  </defs>
+  <path fill="#e94c20" d="M0 0h80v48H0z"/>
+  <path d="M0 1h80M0 47h80" stroke="#b92e13" stroke-width="2"/>
+  <path d="M0 4h80M0 44h80" stroke="#fff3d4" stroke-width="2" stroke-dasharray="4 4" stroke-dashoffset="2"/>
+  <use xlink:href="#lozenge" x="20" y="24"/>
+  <use xlink:href="#lozenge" x="60" y="24"/>
+  <g id="ends">
+    <use xlink:href="#bud" x="0" y="7"/>
+    <use xlink:href="#bud" x="40" y="7"/>
+    <use xlink:href="#bud" x="80" y="7"/>
+  </g>
+  <use xlink:href="#ends" transform="translate(0 48) scale(1 -1)"/>
+</svg>
