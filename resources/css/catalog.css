@@ -127,6 +127,10 @@
     min-height: clamp(154px, 47cqi, 280px);
     background: var(--cream);
 }
+.catalog-pack .mayo-pack img {aspect-ratio: auto 433 / 577}
+.catalog-pack .pizza img {aspect-ratio: auto 441 / 668}
+.catalog-pack .mayo img,
+.catalog-original {aspect-ratio: auto 1 / 1}
 .catalog-original {
     position: absolute;
     width: 100%;
@@ -251,22 +255,35 @@
     border-top: 1px solid var(--line);
     text-align: center;
 }
-.pack dl > div:not(.pack-total) {padding-inline: 8px; margin-bottom: 14px}
+.pack dl > div {padding-inline: 8px; margin-bottom: 14px}
 .pack dl > div:only-child {grid-column: 1 / -1}
 .pack dl > div:nth-child(2) {border-left: 1px solid var(--line)}
 .pack dt {color: var(--ink)}
 .pack dd {font-size: clamp(18px, 2vw, 22px); font-weight: 700; font-variant-numeric: tabular-nums}
-.pack-total {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    padding: 10px 16px;
-    background: var(--cream);
+.pack h3 {background: var(--navy); color: white}
+.pack-picker {
+    width: min(510px, 94vw);
+    max-height: 88dvh;
+    margin: auto;
+    padding: clamp(16px, 4vw, 28px);
+    border: none;
+    border-radius: 22px;
+    background: white;
+    color: var(--navy);
+    overflow-wrap: anywhere;
 }
-.pack-total dd {color: var(--brick); font-size: 18px}
+.pack-picker::backdrop {background: #071638a6}
+body:has(.pack-picker[open]) {overflow: hidden}
+.pack-picker form {display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px}
+.pack-picker h2 {font-size: clamp(18px, 4vw, 24px); margin: 0}
+.pack-picker button {background: var(--cream); border-radius: 50%; width: 42px; height: 42px; font-size: 24px}
+.pack-picker select {width: 100%; padding: 10px; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; font: inherit}
+.pack-picker .pack {margin-block: 16px; border: 1px solid var(--line); border-radius: 14px}
+.pack-picker .button {width: 100%}
+.detail article > h3 {padding-top: 14px; border-top: 1px solid var(--line); color: var(--navy)}
+@media (min-width: 960px) and (min-height: 760px) {
+    .detail .product-gallery {position: sticky; top: 96px}
+}
 .catalog-trade {
     display: flex;
     align-items: center;

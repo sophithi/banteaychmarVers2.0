@@ -27,7 +27,9 @@
                                             PDF
                                         </span>
                                     @else
-                                        <img loading="lazy" src="{{ route('media', ['certificate', $cert]) }}" alt="{{ $cert->title }}">
+                                        @php($size = @getimagesize(Storage::disk('local')->path($cert->path)))
+                                        <img @if($size) width="{{ $size[0] }}" height="{{ $size[1] }}" loading="lazy" @endif
+                                             src="{{ route('media', ['certificate', $cert]) }}" alt="{{ $cert->title }}">
                                     @endif
                                 </span>
                             </span>

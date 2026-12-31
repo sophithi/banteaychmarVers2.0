@@ -1,4 +1,5 @@
 import './activities.js';
+import './pack-picker.js';
 import { handleVideoUpload } from './video-upload.js';
 import './admin-media.js';
 import './product-editor.js';

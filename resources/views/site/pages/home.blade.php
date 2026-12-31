@@ -8,7 +8,7 @@
             <div class="english" lang="en">BANTEAYCHMAR</div>
             <p>
                 @if($displayProducts->contains('slug', 'mayonnaise') && $displayProducts->contains('slug', 'pizza-sauce'))
-                    ម៉ាយូណេស និងទឹកលាបភីហ្សា<br>សម្រាប់ផ្ទះបាយ និងអាជីវកម្មម្ហូបអាហារ។
+                    ផលិតផលសិប្បកម្មបន្ទាយឆ្មា <br>ម៉ាយូណេស និងទឹកលាបភីហ្សា សម្រាប់បំពេញគ្រប់តម្រូវការ
                 @else
                     ស្វែងយល់ពីផលិតផល និងសិប្បកម្មរបស់យើងនៅកម្ពុជា។
                 @endif

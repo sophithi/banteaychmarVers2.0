@@ -46,13 +46,15 @@
             <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M4 13 24 3l20 10v22L24 45 4 35zM4 13l20 10 20-10M24 23v22M14 8l20 10v8" />
             </svg>
-            ទំហំកញ្ចប់ និងចំនួនក្នុងមួយកេស
+            <a href="{{ route('products') }}" data-open-packs>ទំហំកញ្ចប់ និងចំនួនក្នុងមួយកេស</a>
+            <p>ជ្រើសរើសផលិតផល ដើម្បីមើលទម្ងន់ ឬចំណុះ និងចំនួនកញ្ចប់ក្នុងមួយកេស។</p>
         </li>
         <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M3 14 24 4l21 10-21 10zM3 24l21 10 21-10M3 34l21 10 21-10" />
             </svg>
-            ផលិតផលដែលមាន
+            <a href="{{ route('products') }}">ផលិតផលដែលមាន</a>
+            <p>ស្វែងរកតាមឈ្មោះ ឬជ្រើសរើសប្រភេទផលិតផលដែលអ្នកត្រូវការ។</p>
         </li>
         <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -60,7 +62,28 @@
                 <circle cx="11" cy="36" r="4" />
                 <circle cx="36" cy="36" r="4" />
             </svg>
-            ជម្រើសដឹកជញ្ជូន
+            <a href="{{ route('contact') }}">ជម្រើសដឹកជញ្ជូន</a>
+            <p>ប្រាប់យើងពីទីតាំង និងចំនួនកេស ដើម្បីសាកសួរតម្លៃ និងពេលដឹកជញ្ជូន។</p>
         </li>
     </ul>
 </section>
+@if($packProducts->isNotEmpty())
+    <dialog class="pack-picker" aria-labelledby="packs-title">
+        <form method="dialog">
+            <h2 id="packs-title">ព័ត៌មានកញ្ចប់ និងកេស</h2>
+            <button aria-label="បិទ" autofocus>×</button>
+        </form>
+        <label for="pack-product">ជ្រើសរើសផលិតផល</label>
+        <select id="pack-product">
+            @foreach($packProducts as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
+        @foreach($packProducts as $item)
+            <div data-pack-product="{{ $item->id }}" @if(!$loop->first) hidden @endif>
+                @include('site.partials.product-packs', ['product' => $item])
+                <a class="button orange" href="{{ route('product', $item->slug) }}">មើលព័ត៌មានផលិតផល →</a>
+            </div>
+        @endforeach
+    </dialog>
+@endif

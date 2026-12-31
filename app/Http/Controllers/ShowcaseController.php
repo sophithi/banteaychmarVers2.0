@@ -19,6 +19,11 @@ class ShowcaseController extends Controller
         return Product::published()->ordered()->with(['category', 'images']);
     }
 
+    private function packProducts()
+    {
+        return Product::published()->whereHas('packs')->with('packs')->ordered()->get();
+    }
+
     private function covers()
     {
         return $this->products()->whereHas('images')->reorder('featured', 'desc')->ordered()->limit(2)->get();
@@ -50,6 +55,7 @@ class ShowcaseController extends Controller
         $activities = $this->activityHighlights(photosOnly: ! empty($videos));
         $covers = $this->covers();
         $displayProducts = $covers;
+        $packProducts = $this->packProducts();
         $faqs = Faq::whereVisible(true)->ordered()->limit(4)->get();
         $certificates = Certificate::published()->limit(3)->get();
         $draftPreview = false;
@@ -76,7 +82,7 @@ class ShowcaseController extends Controller
         }
 
         return response()->view('site.pages.home', compact(
-            'site', 'products', 'photos', 'draftPreview', 'displayProducts', 'servingProducts',
+            'site', 'products', 'photos', 'draftPreview', 'displayProducts', 'servingProducts', 'packProducts',
             'videos', 'activities', 'faqs', 'certificates'
         ))
             ->header('Cache-Control', 'private, no-store');
@@ -140,6 +146,9 @@ class ShowcaseController extends Controller
         };
 
         $data = ['page' => $page, 'items' => $items?->whereVisible(true)->ordered()->get()];
+        if ($page === 'wholesale') {
+            $data['packProducts'] = $this->packProducts();
+        }
         if ($page === 'certificates') {
             $data['certificates'] = Certificate::published()->get();
         }

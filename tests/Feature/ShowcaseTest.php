@@ -45,14 +45,18 @@ class ShowcaseTest extends TestCase
             'label' => 'Regular', 'amount' => 860, 'unit' => 'ក្រាម', 'units_per_case' => 10, 'sort_order' => 1,
         ]);
 
-        $this->get('/')->assertOk()->assertSeeInOrder([
+        $home = $this->get('/')->assertOk()->assertSeeInOrder([
             'href="#featured-products"', 'href="#wholesale"', 'class="stage"', route('product', $product->slug),
             'id="featured-products"', '860 ក្រាម', '10 កញ្ចប់/កេស', 'id="production"', 'id="wholesale"',
-        ], false)->assertDontSee('1500 g');
+            'class="pack-picker"', '860 ក្រាម', '1500 g',
+        ], false);
+        $this->assertStringNotContainsString('1500 g', explode('class="pack-picker"', $home->getContent())[0]);
 
         $product->update(['featured' => false]);
-        $this->get('/')->assertOk()->assertDontSee('#featured-products')->assertDontSee('860 ក្រាម')
+        $home = $this->get('/')->assertOk()->assertDontSee('#featured-products')
             ->assertSeeInOrder(['class="hero-actions"', route('products'), 'class="stage"', route('product', $product->slug)], false);
+        $this->assertStringNotContainsString('860 ក្រាម', explode('class="pack-picker"', $home->getContent())[0]);
+        $this->get('/wholesale')->assertSeeInOrder(['data-open-packs', 'class="pack-picker"', 'House sauce', '860 ក្រាម', '1500 g'], false);
 
         $product->update(['featured' => true, 'status' => 'draft']);
         $this->get('/')->assertOk()->assertDontSee('House sauce')->assertDontSee('/products/house-sauce')
@@ -74,11 +78,11 @@ class ShowcaseTest extends TestCase
         ]);
 
         $this->get('/products/mayo')->assertOk()->assertDontSee('Old case')->assertSeeInOrder([
-            'Regular', 'ក្នុង 1 កញ្ចប់', '860 ក្រាម', 'ក្នុង 1 កេស', '10 កញ្ចប់', 'សរុបក្នុង 1 កេស', '8.6 គីឡូក្រាម',
-            'Small', '0.625 kg', '10 កញ្ចប់', '6.25 kg',
-        ]);
+            'Regular', 'ក្នុង 1 កញ្ចប់', '860 ក្រាម', 'ក្នុង 1 កេស', '10 កញ្ចប់',
+            'Small', '0.625 kg', '10 កញ្ចប់',
+        ])->assertDontSee('សរុបក្នុង 1 កេស')->assertDontSee('8.6 គីឡូក្រាម')->assertDontSee('6.25 kg');
         $home = $this->get('/')->assertOk()->assertSee('860 ក្រាម/កញ្ចប់')
-            ->assertDontSee('10 កញ្ចប់/កញ្ចប់');
+            ->assertDontSee('10 កញ្ចប់/កញ្ចប់')->assertDontSee('សរុបក្នុង 1 កេស');
         $this->assertSame(1, substr_count($home->getContent(), '10 កញ្ចប់/កេស'));
         $this->assertSame(3, $product->packs()->count());
     }
@@ -97,9 +101,9 @@ class ShowcaseTest extends TestCase
 
         $response = $this->get('/products/sauce')->assertOk()->assertSeeInOrder([
             'Wholesale', '10 កញ្ចប់', 'Count only', '5 កញ្ចប់', 'Single', '25.5 g',
-            'Other', '2 sachets', '4 កញ្ចប់', 'Volume', '250 មីលីលីត្រ', '6 កញ្ចប់', '1.5 លីត្រ',
+            'Other', '2 sachets', '4 កញ្ចប់', 'Volume', '250 មីលីលីត្រ', '6 កញ្ចប់',
         ])->assertDontSee('10 packs');
-        $this->assertSame(1, substr_count($response->getContent(), 'សរុបក្នុង 1 កេស'));
+        $response->assertDontSee('សរុបក្នុង 1 កេស')->assertDontSee('1.5 លីត្រ');
     }
 
     public function test_customer_navigation_keeps_every_destination_and_only_offers_calls_with_a_phone(): void
@@ -184,6 +188,9 @@ class ShowcaseTest extends TestCase
 
         foreach (['/', '/wholesale'] as $page) {
             $response = $this->get($page)->assertOk()->assertDontSee('kraft-front');
+            $response->assertSeeInOrder(['class="wrap trade-topics"', 'href="'.route('products').'"',
+                'ទំហំកញ្ចប់', 'href="'.route('products').'"', 'ផលិតផលដែលមាន',
+                'href="'.route('contact').'"', 'ជម្រើសដឹកជញ្ជូន'], false);
             foreach ([[$mayo, $mayoCarton], [$pizza, $pizzaCarton]] as [$product, $carton]) {
                 $response->assertSeeInOrder(['id="wholesale"', route('media', ['image', $carton]),
                     route('media', ['image', $product->images->first()]), 'class="trade-bar"'], false);
@@ -273,7 +280,7 @@ class ShowcaseTest extends TestCase
         $photo = $product->images->first();
         $media = '/media/image/'.$photo->id;
         $preview = '/admin/products/'.$product->id.'/preview';
-        $this->get($preview)->assertOk()->assertSee('Chili')->assertSeeInOrder(['10 ml', 'ក្នុង 1 កេស', '4 កញ្ចប់', '40 ml']);
+        $this->get($preview)->assertOk()->assertSee('Chili')->assertSeeInOrder(['10 ml', 'ក្នុង 1 កេស', '4 កញ្ចប់'])->assertDontSee('40 ml');
         $this->get($media)->assertOk();
         $this->post('/admin/logout');
         $this->get($preview)->assertRedirect('/admin/login');

@@ -283,6 +283,7 @@
     background: linear-gradient(90deg,#775032,#885937 10.6%,#9d6e48 11%,#c48c5f 12.5%,#c79368 47%,#c68f61 96%,#b47c51);
 }
 .carton-mayo img {
+    aspect-ratio: auto 1536 / 1024;
     width: 153.6%;
     left: -29%;
     top: -26.14%;
@@ -294,6 +295,7 @@
     background: linear-gradient(90deg,#a77550,#926443 12.3%,#ce935e 13%,#e1a878 16%,#dca373 40%,#d29563 97%,#b67a49);
 }
 .carton-pizza img {
+    aspect-ratio: auto 1503 / 933;
     width: 149%;
     left: -25.8%;
     top: -10.9%;
@@ -341,7 +343,11 @@
     font-weight: 700;
     line-height: 1.65;
 }
-.trade-topics li {padding-inline: 6px}
+.trade-topics li {position: relative; padding-inline: clamp(10px, 2vw, 28px)}
+.trade-topics a::before {content: ""; position: absolute; inset: 0}
+.trade-topics a::after {content: " ↗"; color: #ffd084}
+.trade-topics a:is(:hover, :focus-visible) {color: #ffd084}
+.trade-topics p {margin: 7px auto 0; max-width: 34ch; color: #ebeef6; font-size: 15px; font-weight: 400; line-height: 1.8}
 .home-page .trade-topics {padding-block: clamp(24px, 2.4vw, 34px)}
 .home-page :is(.story-grid, .question-grid) {padding-block: clamp(30px, 3.6vw, 54px)}
 .home-page .trade-bar .wrap {padding-block: 16px}
@@ -354,6 +360,13 @@
     stroke-linejoin: round;
     stroke-linecap: round;
     margin: 0 auto 13px;
+}
+@media (max-width: 760px) {
+    .trade-topics {grid-template-columns: 1fr; text-align: left; font-size: 17px}
+    .trade-topics li {display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; padding: 16px 0}
+    .trade-topics li + li {border-left: 0; border-top: 1px solid #ffffff40}
+    .trade-topics svg {grid-row: 1 / 3; margin: 0; align-self: center}
+    .trade-topics p {max-width: none; margin: 4px 0 0}
 }
 /* FAQ */
 .questions {padding-block: clamp(12px,2vw,32px) 0}
